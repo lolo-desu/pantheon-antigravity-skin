@@ -1,0 +1,7 @@
+{
+  "name": "pantheon-lutris",
+  "displayName": "Pantheon Lutris Skin",
+  "description": "elementary OS Pantheon 8 (Blueberry) × Lutris UI/UX skin for Antigravity — tactile GTK4 headerbar, centered inset search bar, flat rail sidebar, matte slate-steel blue accents, and unified 10px/6px/4px geometry. Zero-ASAR, live hot-reload.",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg"
+}

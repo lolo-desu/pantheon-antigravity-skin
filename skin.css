@@ -1,0 +1,2267 @@
+/*
+ * Pantheon 8 (Blueberry) × Lutris UI/UX Skin for Antigravity — v2 (Pixel-Aligned)
+ * Tokens matched 1:1 to ~/项目/pantheon-bili/data/css/blueberry-bili.css
+ * and elementary OS io.elementary.stylesheet.blueberry.
+ *
+ * Key geometric discipline:
+ *   - Window cap (menu bar): 28px (#282828), crisp 1px #202020 bottom hairline
+ *   - HeaderBar: 40px unbroken edge-to-edge (#323232 -> #2f2f2f), exact 90° T-junction
+ *     at the 256px sidebar divider (zero gaps, zero double borders)
+ *   - HeaderBar buttons: uniform 28×26px, 4px radius, linked [←|→] pair, 8px group gaps,
+ *     single centered Lutris search bar (duplicate sidebar search button hidden)
+ *   - Sidebar rail: #2f2f2f, single 18px vertical icon datum, borderless nav rows,
+ *     flat #242424 recessed selected band (no sunken border/shadow), full-width section rules
+ *   - Composer footer: uniform 28px height, uniform 6px spacing, 0 stray margins,
+ *     single primary steel-blue button at a time
+ */
+
+/* =========================================================================
+ * 1. Design Tokens — Dark (Default) & Light
+ * ========================================================================= */
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"][data-pl-mode="dark"],
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] {
+  --pl-steel-top: #4f7da8;
+  --pl-steel-bot: #375f87;
+  --pl-steel-bg: #3f6a93;
+  --pl-steel-hover-top: #5887b2;
+  --pl-steel-hover-bot: #3f6993;
+  --pl-steel-active-top: #31567a;
+  --pl-steel-active-bot: #386088;
+  --pl-steel-border: rgba(0, 0, 0, 0.44);
+  --pl-steel-inset: rgba(255, 255, 255, 0.22);
+
+  --pl-menubar: #202020;
+  --pl-header-top: #2c2c2c;
+  --pl-header: #262626;
+  --pl-sidebar: #262626;
+  --pl-sidebar-selected: #1b1b1b;
+  --pl-sidebar-hover: rgba(255, 255, 255, 0.065);
+  --pl-canvas: #303030;
+  --pl-card: #262626;
+  --pl-card-hover: #323232;
+  --pl-entry: #222222;
+  --pl-entry-focus: #272727;
+  --pl-entry-border: rgba(0, 0, 0, 0.50);
+  --pl-code-bg: #1e1e1e;
+  --pl-bubble-user-top: #46739e;
+  --pl-bubble-user-bot: #375f87;
+  --pl-bubble-user-border: rgba(0, 0, 0, 0.36);
+  --pl-popover-top: #303030;
+  --pl-popover-bot: #262626;
+  --pl-chip: rgba(255, 255, 255, 0.085);
+  --pl-chip-hover: rgba(255, 255, 255, 0.14);
+  --pl-hover: rgba(255, 255, 255, 0.07);
+  --pl-active: rgba(255, 255, 255, 0.12);
+  --pl-inset-bg: rgba(0, 0, 0, 0.22);
+
+  --pl-btn-top: #424242;
+  --pl-btn-bot: #353535;
+  --pl-btn-bg: #3b3b3b;
+  --pl-btn-hover-top: #4d4d4d;
+  --pl-btn-hover-bot: #3f3f3f;
+  --pl-btn-active-top: #2f2f2f;
+  --pl-btn-active-bot: #363636;
+  --pl-btn-border: rgba(0, 0, 0, 0.48);
+  --pl-btn-inset: rgba(255, 255, 255, 0.10);
+
+  --pl-hairline: #171717;
+  --pl-border-card: rgba(255, 255, 255, 0.09);
+  --pl-border-row: rgba(255, 255, 255, 0.09);
+  --pl-highlight-top: rgba(255, 255, 255, 0.08);
+
+  --pl-fg: #f7f7f7;
+  --pl-fg-sec: #e4e4e4;
+  --pl-fg-muted: #c6c6c6;
+  --pl-fg-dim: #a4a4a4;
+  --pl-fg-placeholder: #b4b4b4;
+
+  --pl-accent: #46739e;
+  --pl-accent-text: #7ea3c7;
+  --pl-danger: #ed5353;
+  --pl-success: #9bdb4d;
+  --pl-warning: #f3c949;
+
+  --pl-shadow-popover:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.04),
+    0 3px 10px rgba(0, 0, 0, 0.28),
+    0 12px 22px -6px rgba(0, 0, 0, 0.42);
+  --pl-shadow-composer:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
+    0 2px 6px rgba(0, 0, 0, 0.20);
+
+  --pl-r-popover: 10px;
+  --pl-r-card: 6px;
+  --pl-r-entry: 5px;
+  --pl-r-nav: 4px;
+  --pl-r-btn: 4px;
+  --pl-r-keycap: 3px;
+
+  --pl-font-sans: "IBM Plex Sans", "IBM Plex Sans SC", "Noto Sans CJK SC", system-ui, sans-serif;
+  --pl-font-mono: "Maple Mono NF CN", "BlexMono Nerd Font", "JetBrains Mono", ui-monospace, monospace;
+
+  --background: var(--pl-canvas) !important;
+  --body-background: var(--pl-canvas) !important;
+  --content: var(--pl-canvas) !important;
+  --shell: var(--pl-header) !important;
+  --shell-canvas: var(--pl-header) !important;
+  --sidebar: var(--pl-sidebar) !important;
+  --sidebar-secondary: var(--pl-sidebar-selected) !important;
+  --sidebar-muted: var(--pl-sidebar-hover) !important;
+  --card: var(--pl-card) !important;
+  --card-border: var(--pl-border-card) !important;
+  --card-edge: var(--pl-hairline) !important;
+  --border: var(--pl-border-row) !important;
+  --glass: var(--pl-card) !important;
+  --glass-border: var(--pl-border-card) !important;
+  --glass-highlight: var(--pl-highlight-top) !important;
+  --glass-shadow: var(--pl-shadow-popover) !important;
+  --secondary: var(--pl-chip) !important;
+  --secondary-foreground: var(--pl-fg-sec) !important;
+  --muted: var(--pl-inset-bg) !important;
+  --muted-foreground: var(--pl-fg-muted) !important;
+  --placeholder: var(--pl-fg-placeholder) !important;
+  --foreground: var(--pl-fg) !important;
+  --primary: var(--pl-steel-bg) !important;
+  --primary-foreground: #ffffff !important;
+  --cta: var(--pl-steel-bg) !important;
+  --cta-foreground: #ffffff !important;
+  --link: var(--pl-accent-text) !important;
+  --chart-blue: var(--pl-steel-bg) !important;
+  --success: var(--pl-success) !important;
+  --warning: var(--pl-warning) !important;
+  --error: var(--pl-danger) !important;
+  --scrim: rgba(0, 0, 0, 0.56) !important;
+  --home-glow: transparent !important;
+  --focus-ring-color: var(--pl-steel-top) !important;
+  --editor-code-block-background: var(--pl-code-bg) !important;
+  --editor-font-family: var(--pl-font-mono) !important;
+  --editor-selection-background: rgba(70, 115, 158, 0.42) !important;
+  --card-radius: 0px !important;
+  --card-gap: 0px !important;
+  --card-gap-left: 0px !important;
+  --card-gap-right: 0px !important;
+  --sash-line: rgba(255, 255, 255, 0.14) !important;
+  --sash-glow: transparent !important;
+  --font-sans: var(--pl-font-sans) !important;
+  --font-mono: var(--pl-font-mono) !important;
+  /* Override Antigravity NUX pill & oversized card radii globally (Settings, Environments, Plugins, Automations) */
+  --nux-radius-pill: 4px !important;
+  --nux-radius-md: 6px !important;
+  --nux-radius-lg: 6px !important;
+  --nux-radius-xl: 8px !important;
+  --nux-radius-2xl: 10px !important;
+  --nux-composer-radius: 6px !important;
+  --nux-composer-frame-radius: 7px !important;
+  --chart-blue: var(--pl-steel-bg) !important;
+}
+
+/* Completely flatten Antigravity's inset-shell card rims, margins & ghost rounded corners */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] :is(.agy-inset-shell, .agy-sheet, [data-main-content-body], [data-side-panel-body]) {
+  --card-radius: 0px !important;
+  --card-gap: 0px !important;
+  --card-gap-left: 0px !important;
+  --card-gap-right: 0px !important;
+  --card-edge: transparent !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  clip-path: none !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-sheet[data-sheet-inset] [data-main-content-body]::before,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-sheet[data-sheet-inset] [data-main-content-body]::after,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-inset-shell [data-side-panel-body]::before,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-inset-shell [data-side-panel-body]::after,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-sheet[data-sheet-inset] [data-hoisted-slot-rim="side"],
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] :is(
+  [data-main-content-body]::before,
+  [data-main-content-body]::after,
+  [data-side-panel-body]::before,
+  [data-side-panel-body]::after,
+  [data-hoisted-slot-rim="side"]
+) {
+  content: none !important;
+  display: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* Boost low-contrast secondary/muted text across dark warm charcoal canvas */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .text-secondary-foreground {
+  color: var(--pl-fg-sec) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .text-muted-foreground {
+  color: var(--pl-fg-muted) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="worked-for-collapsible"] {
+  border-radius: var(--pl-r-nav) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="worked-for-collapsible"],
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="worked-for-collapsible"] * {
+  color: var(--pl-fg-muted) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"][data-pl-accent="blueberry"] {
+  --pl-steel-top: #4f9ef0;
+  --pl-steel-bot: #3682d6;
+  --pl-steel-bg: #3689e6;
+  --pl-steel-hover-top: #5ea9f5;
+  --pl-steel-hover-bot: #408de0;
+  --pl-steel-active-top: #2f72bd;
+  --pl-steel-active-bot: #387ecc;
+  --pl-steel-border: rgba(0, 0, 0, 0.42);
+  --pl-bubble-user-top: #4f9ef0;
+  --pl-bubble-user-bot: #3682d6;
+  --pl-bubble-user-border: rgba(0, 0, 0, 0.36);
+  --pl-accent: #3689e6;
+  --pl-accent-text: #74beff;
+  --primary: #3689e6 !important;
+  --cta: #3689e6 !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"][data-pl-mode="light"] {
+  --pl-steel-top: #548cc4;
+  --pl-steel-bot: #3e74ad;
+  --pl-steel-bg: #467eb8;
+  --pl-steel-hover-top: #5d95cc;
+  --pl-steel-hover-bot: #457cb5;
+  --pl-steel-active-top: #37689c;
+  --pl-steel-active-bot: #3f73aa;
+  --pl-steel-border: rgba(22, 56, 94, 0.42);
+  --pl-steel-inset: rgba(255, 255, 255, 0.30);
+
+  --pl-menubar: #e4e4e4;
+  --pl-header-top: #f2f2f2;
+  --pl-header: #ededed;
+  --pl-sidebar: #f2f2f2;
+  --pl-sidebar-selected: rgba(0, 0, 0, 0.085);
+  --pl-sidebar-hover: rgba(0, 0, 0, 0.045);
+  --pl-canvas: #fafafa;
+  --pl-card: #ffffff;
+  --pl-card-hover: #f2f3f5;
+  --pl-entry: #ffffff;
+  --pl-entry-focus: #ffffff;
+  --pl-entry-border: rgba(0, 0, 0, 0.18);
+  --pl-code-bg: #f1f2f4;
+  --pl-bubble-user-top: #548cc4;
+  --pl-bubble-user-bot: #3e74ad;
+  --pl-bubble-user-border: rgba(22, 56, 94, 0.40);
+  --pl-popover-top: #fcfcfc;
+  --pl-popover-bot: #f5f5f5;
+  --pl-chip: rgba(51, 51, 51, 0.06);
+  --pl-chip-hover: rgba(51, 51, 51, 0.11);
+  --pl-hover: rgba(51, 51, 51, 0.05);
+  --pl-active: rgba(51, 51, 51, 0.10);
+  --pl-inset-bg: rgba(51, 51, 51, 0.045);
+
+  --pl-btn-top: #ffffff;
+  --pl-btn-bot: #eceef1;
+  --pl-btn-bg: #f4f5f7;
+  --pl-btn-hover-top: #ffffff;
+  --pl-btn-hover-bot: #e3e6eb;
+  --pl-btn-active-top: #dfe2e7;
+  --pl-btn-active-bot: #e8ebef;
+  --pl-btn-border: rgba(0, 0, 0, 0.16);
+  --pl-btn-inset: rgba(255, 255, 255, 0.90);
+
+  --pl-hairline: #d4d4d4;
+  --pl-border-card: rgba(51, 51, 51, 0.10);
+  --pl-border-row: rgba(51, 51, 51, 0.09);
+  --pl-highlight-top: rgba(255, 255, 255, 0.85);
+
+  --pl-fg: #333333;
+  --pl-fg-sec: rgba(51, 51, 51, 0.82);
+  --pl-fg-muted: rgba(51, 51, 51, 0.62);
+  --pl-fg-dim: rgba(51, 51, 51, 0.44);
+  --pl-fg-placeholder: #666666;
+
+  --pl-accent-text: #0d52bf;
+  --pl-danger: #c6262e;
+  --pl-success: #3a9104;
+  --pl-warning: #ad5f00;
+
+  --pl-shadow-popover:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.85),
+    0 3px 10px rgba(0, 0, 0, 0.10),
+    0 12px 22px -6px rgba(0, 0, 0, 0.18);
+  --pl-shadow-composer:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.90),
+    0 2px 6px rgba(0, 0, 0, 0.07);
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"][data-pl-mode="light"][data-pl-accent="blueberry"] {
+  --pl-steel-top: #54a2f2;
+  --pl-steel-bot: #3682d6;
+  --pl-steel-bg: #3689e6;
+  --pl-steel-hover-top: #63abf5;
+  --pl-steel-hover-bot: #408de0;
+  --pl-steel-active-top: #2c70ba;
+  --pl-steel-active-bot: #367bc7;
+  --pl-steel-border: rgba(13, 82, 191, 0.42);
+  --pl-bubble-user-top: #54a2f2;
+  --pl-bubble-user-bot: #3682d6;
+  --pl-bubble-user-border: rgba(13, 82, 191, 0.38);
+  --primary: #3689e6 !important;
+  --cta: #3689e6 !important;
+}
+
+/* =========================================================================
+ * 2. Shell, Canvas & Typography
+ * ========================================================================= */
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"],
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] body,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-shell,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-sheet,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-inset-shell,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="aux-pane-split"],
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="aux-pane-split"] > div:first-child,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="aux-pane-split"] > div:first-child > div,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="conversation-view"],
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .browser-hole-opaque,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .bg-background,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .bg-content {
+  background-color: var(--pl-canvas) !important;
+  background-image: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="overview-panel-host"] > div,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="autoscroll-viewport"],
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="turn-cards-container"] {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] body {
+  color: var(--pl-fg) !important;
+  font-family: var(--pl-font-sans) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"][data-pl-fonts="on"] :is(body, button, input, textarea, [contenteditable="true"]) {
+  font-family: var(--pl-font-sans) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"][data-pl-fonts="on"] :is(code, pre, kbd, .font-mono, .agy-shortcut-keycap) {
+  font-family: var(--pl-font-mono) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Silence prism glows if ever re-enabled */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"][data-pl-override-prism="on"] :is(#ag-prism-pulse-bar, [data-ag-aura], .ag-prism-rim, canvas.ag-prism-rim, .ag-home-aura, .ag-conv-aura) {
+  opacity: 0 !important;
+  display: none !important;
+  pointer-events: none !important;
+}
+
+/* Quiet conversation-navigator dots on left margin of canvas */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="conversation-navigator"] {
+  opacity: 0.14 !important;
+  transition: opacity 140ms ease !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="conversation-navigator"]:hover {
+  opacity: 0.85 !important;
+}
+
+/* =========================================================================
+ * 3. Top Menu Strip (28px quiet window cap) & Window Controls
+ * ========================================================================= */
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-shell > div:has([data-testid="title-menu-bar"]) {
+  height: 28px !important;
+  min-height: 28px !important;
+  background-color: var(--pl-menubar) !important;
+  border-bottom: 1px solid var(--pl-hairline) !important;
+  box-shadow: none !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-shell > div:has([data-testid="title-menu-bar"]) > div:first-child,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-shell > div:has([data-testid="title-menu-bar"]) [data-testid="legacy-window-controls-reserve"],
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-shell > div:has([data-testid="title-menu-bar"]) [data-testid="custom-window-controls"] {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="title-menu-bar"] {
+  padding-left: 8px !important;
+  gap: 2px !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="title-menu-bar"] button,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="title-menu-bar"] button > span {
+  color: var(--pl-fg-muted) !important;
+  border-radius: 3px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  height: 20px !important;
+  line-height: 20px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="title-menu-bar"] button {
+  padding: 0 7px !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="title-menu-bar"] button:hover {
+  background-color: var(--pl-hover) !important;
+  color: var(--pl-fg) !important;
+}
+
+/* Native elementary OS Pantheon 8 window control buttons (exact symbolic paths from /usr/share/icons/elementary) */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="custom-window-controls"] {
+  height: 27px !important;
+  padding-right: 10px !important;
+  gap: 6px !important;
+  display: flex !important;
+  align-items: center !important;
+  background: transparent !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] :is(
+  [data-testid="window-control-minimize"],
+  [data-testid="window-control-maximize"],
+  [data-testid="window-control-close"]
+) {
+  align-self: center !important;
+  margin: 0 !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] :is(
+  [data-testid="window-control-minimize"],
+  [data-testid="window-control-maximize"],
+  [data-testid="window-control-close"],
+  [data-testid="window-control-close"] > span
+) {
+  width: 24px !important;
+  height: 22px !important;
+  min-width: 24px !important;
+  min-height: 22px !important;
+  padding: 0 !important;
+  border-radius: 4px !important;
+  color: var(--pl-fg-sec) !important;
+  background: transparent !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+  transition: background-color 100ms ease, color 100ms ease !important;
+}
+
+/* Hide Windows-style wireframe SVGs inside caption buttons */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] :is(
+  [data-testid="window-control-minimize"] svg,
+  [data-testid="window-control-maximize"] svg,
+  [data-testid="window-control-close"] svg
+) {
+  display: none !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="window-control-minimize"]::before,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="window-control-maximize"]::before,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="window-control-close"] > span::before {
+  content: "" !important;
+  display: block !important;
+  width: 14px !important;
+  height: 14px !important;
+  background-color: currentColor !important;
+  -webkit-mask-repeat: no-repeat !important;
+  -webkit-mask-position: center !important;
+  -webkit-mask-size: contain !important;
+  mask-repeat: no-repeat !important;
+  mask-position: center !important;
+  mask-size: contain !important;
+}
+
+/* elementary OS window-minimize-symbolic */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="window-control-minimize"]::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23000' d='M7 3v4H4l3.156 4H4v2h8v-2H8.844L12 7H9V3z'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23000' d='M7 3v4H4l3.156 4H4v2h8v-2H8.844L12 7H9V3z'/%3E%3C/svg%3E") !important;
+}
+
+/* elementary OS window-maximize-symbolic */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="window-control-maximize"]::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23000' d='M9.563 2c-.641-.002-.962.774-.506 1.225l1.16 1.148-1.992 1.992a.75.75 0 0 0 0 1.06l.353.354a.75.75 0 0 0 1.06 0l2-2 1.118 1.106c.46.456 1.242.13 1.244-.518V2.752A.75.75 0 0 0 13.25 2zM6.896 8a.75.75 0 0 0-.531.22l-2 2-1.117-1.105c-.46-.456-1.243-.13-1.244.518v3.615c0 .414.336.75.75.75h3.688c.64.002.96-.774.505-1.225l-1.16-1.146 1.992-1.992a.75.75 0 0 0 0-1.06L7.426 8.22A.75.75 0 0 0 6.896 8z'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23000' d='M9.563 2c-.641-.002-.962.774-.506 1.225l1.16 1.148-1.992 1.992a.75.75 0 0 0 0 1.06l.353.354a.75.75 0 0 0 1.06 0l2-2 1.118 1.106c.46.456 1.242.13 1.244-.518V2.752A.75.75 0 0 0 13.25 2zM6.896 8a.75.75 0 0 0-.531.22l-2 2-1.117-1.105c-.46-.456-1.243-.13-1.244.518v3.615c0 .414.336.75.75.75h3.688c.64.002.96-.774.505-1.225l-1.16-1.146 1.992-1.992a.75.75 0 0 0 0-1.06L7.426 8.22A.75.75 0 0 0 6.896 8z'/%3E%3C/svg%3E") !important;
+}
+
+/* elementary OS window-restore-symbolic when window is maximized */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="window-control-maximize"]:is([aria-label*="Restore" i], [aria-label*="Unmaximize" i], [aria-label*="还原"], [aria-label*="取消最大化"])::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23000' d='M12.897 2a.75.75 0 0 0-.532.22l-2 2-1.117-1.105c-.46-.456-1.243-.13-1.244.518v3.615c0 .414.336.75.75.75h3.687c.64.002.961-.774.506-1.225l-1.16-1.146 1.992-1.992a.75.75 0 0 0 0-1.06L13.426 2.22A.75.75 0 0 0 12.896 2zM3.562 8c-.64-.002-.961.774-.506 1.225l1.16 1.148-1.992 1.992a.75.75 0 0 0 0 1.06l.354.354a.75.75 0 0 0 1.06 0l2-2 1.118 1.106c.46.456 1.243.13 1.244-.518V8.752A.75.75 0 0 0 7.25 8z'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23000' d='M12.897 2a.75.75 0 0 0-.532.22l-2 2-1.117-1.105c-.46-.456-1.243-.13-1.244.518v3.615c0 .414.336.75.75.75h3.687c.64.002.961-.774.506-1.225l-1.16-1.146 1.992-1.992a.75.75 0 0 0 0-1.06L13.426 2.22A.75.75 0 0 0 12.896 2zM3.562 8c-.64-.002-.961.774-.506 1.225l1.16 1.148-1.992 1.992a.75.75 0 0 0 0 1.06l.354.354a.75.75 0 0 0 1.06 0l2-2 1.118 1.106c.46.456 1.243.13 1.244-.518V8.752A.75.75 0 0 0 7.25 8z'/%3E%3C/svg%3E") !important;
+}
+
+/* elementary OS window-close-symbolic */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="window-control-close"] > span::before {
+  width: 15px !important;
+  height: 15px !important;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M7.58 6.08c-.383 0-.767.147-1.06.44a1.498 1.498 0 0 0 0 2.122L9.88 12l-3.36 3.359a1.498 1.498 0 0 0 0 2.12 1.498 1.498 0 0 0 2.121 0L12 14.12l3.36 3.359a1.498 1.498 0 0 0 2.12 0 1.498 1.498 0 0 0 0-2.12L14.12 12l3.36-3.358a1.498 1.498 0 0 0 0-2.121 1.498 1.498 0 0 0-2.121 0L12 9.88 8.64 6.52a1.494 1.494 0 0 0-1.06-.44z'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M7.58 6.08c-.383 0-.767.147-1.06.44a1.498 1.498 0 0 0 0 2.122L9.88 12l-3.36 3.359a1.498 1.498 0 0 0 0 2.12 1.498 1.498 0 0 0 2.121 0L12 14.12l3.36 3.359a1.498 1.498 0 0 0 2.12 0 1.498 1.498 0 0 0 0-2.12L14.12 12l3.36-3.358a1.498 1.498 0 0 0 0-2.121 1.498 1.498 0 0 0-2.121 0L12 9.88 8.64 6.52a1.494 1.494 0 0 0-1.06-.44z'/%3E%3C/svg%3E") !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="window-control-minimize"]:hover,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="window-control-maximize"]:hover {
+  background-color: var(--pl-hover) !important;
+  color: var(--pl-fg) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="window-control-close"]:hover > span {
+  background-color: var(--pl-danger) !important;
+  color: #ffffff !important;
+}
+
+/* =========================================================================
+ * 4. Seamless 40px Lutris HeaderBar (exact T-junction at sidebar divider)
+ * ========================================================================= */
+
+/* Full-width unbroken header cap above the sidebar (0..256px) */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="sidebar-split"] > div:first-child {
+  position: relative !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="sidebar-split"] > div:first-child::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 40px !important;
+  box-sizing: border-box !important;
+  background-color: var(--pl-header) !important;
+  background-image: linear-gradient(to bottom, var(--pl-header-top), var(--pl-header)) !important;
+  border-bottom: 1px solid var(--pl-hairline) !important;
+  box-shadow: inset 0 1px 0 var(--pl-highlight-top) !important;
+  pointer-events: none !important;
+  z-index: 20 !important;
+}
+
+/* Main HeaderBar (257px..right edge) — exact same 40px height, gradient & bottom line */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [class*="@container/titlebar"] {
+  height: 40px !important;
+  min-height: 40px !important;
+  box-sizing: border-box !important;
+  background-color: var(--pl-header) !important;
+  background-image: linear-gradient(to bottom, var(--pl-header-top), var(--pl-header)) !important;
+  border-bottom: 1px solid var(--pl-hairline) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 1px 0 var(--pl-highlight-top) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 0 !important;
+}
+
+/* Left & right overlay clusters sit transparently INSIDE the unbroken HeaderBar */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-shell [data-testid="sidebar-split"] ~ div.absolute.left-0.top-0,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-shell [data-testid="sidebar-split"] ~ div.absolute.right-0 {
+  height: 39px !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-shell [data-testid="sidebar-split"] ~ div.absolute.left-0.top-0 > div {
+  padding-left: 10px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-shell [data-testid="sidebar-split"] ~ div.absolute.left-0.top-0 > div > div {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-shell [data-testid="sidebar-split"] ~ div.absolute.right-0 > div {
+  background: transparent !important;
+  padding-right: 10px !important;
+  gap: 6px !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="right-cluster-fade"] {
+  display: none !important;
+}
+
+/* Breadcrumb inside main HeaderBar: crisp left padding off the 256px divider (clears left overlay when sidebar collapsed) */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [class*="@container/titlebar"] > div:first-child {
+  flex: 0 1 auto !important;
+  max-width: 48% !important;
+  min-width: 0 !important;
+  padding-left: 14px !important;
+  font-size: 12.5px !important;
+  color: var(--pl-fg-sec) !important;
+  overflow: hidden !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"][data-pl-sidebar-collapsed="on"] [class*="@container/titlebar"] > div:first-child {
+  padding-left: var(--pl-titlebar-pad-left, 154px) !important;
+  max-width: 56% !important;
+}
+
+/* Hide redundant magnifying glass icon when centered Lutris search bar is mounted */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"][data-pl-has-search="on"] [data-testid="sidebar-search-button"] {
+  display: none !important;
+}
+
+/* Unified right toolbar spacing — tightens automatically when right aux panel is docked */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="pane-titlebar-toolbar"] {
+  flex: 0 0 auto !important;
+  margin-left: auto !important;
+  padding: 0 44px 0 0 !important;
+  background: transparent !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-sheet:is([data-side-panel-docked], [data-side-panel-maximized]) [data-testid="pane-titlebar-toolbar"] {
+  padding-right: 10px !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="pane-titlebar-toolbar"] > div {
+  gap: 6px !important;
+}
+
+/* Uniform tactile GTK4 HeaderBar tool buttons (28×26px, 4px radius) */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"][data-pl-tactile-hdr="on"] :is(
+  [data-testid="app-icon-new-conversation-button"],
+  [data-testid="sidebar-toggle"],
+  [data-testid="sidebar-search-button"],
+  [data-testid="titlebar-more-actions"],
+  [data-testid="toggle-overview-panel"],
+  [data-testid="toggle-maximize-pane"],
+  [data-testid="toggle-aux-sidebar"],
+  [data-testid="sidebar-split"] ~ div.absolute.left-0.top-0 .agy-button-icon-lg,
+  [data-testid="sidebar-split"] ~ div.absolute.right-0 .agy-button-icon-lg
+) {
+  width: 28px !important;
+  height: 26px !important;
+  min-width: 28px !important;
+  min-height: 26px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  border-radius: var(--pl-r-btn) !important;
+  background-color: var(--pl-btn-bg) !important;
+  background-image: linear-gradient(to bottom, var(--pl-btn-top), var(--pl-btn-bot)) !important;
+  border: 1px solid var(--pl-btn-border) !important;
+  box-shadow: inset 0 1px 0 var(--pl-btn-inset) !important;
+  color: var(--pl-fg-sec) !important;
+  opacity: 1 !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="app-icon-new-conversation-button"] svg {
+  width: 15px !important;
+  height: 15px !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="sidebar-split"] ~ div.absolute.left-0.top-0 .agy-button-icon-lg:disabled {
+  color: var(--pl-fg-dim) !important;
+  background-color: var(--pl-btn-bg) !important;
+  background-image: linear-gradient(to bottom, var(--pl-btn-top), var(--pl-btn-bot)) !important;
+  opacity: 0.56 !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"][data-pl-tactile-hdr="on"] :is(
+  [data-testid="app-icon-new-conversation-button"],
+  [data-testid="sidebar-toggle"],
+  [data-testid="sidebar-search-button"],
+  [data-testid="titlebar-more-actions"],
+  [data-testid="toggle-overview-panel"],
+  [data-testid="toggle-maximize-pane"],
+  [data-testid="toggle-aux-sidebar"],
+  [data-testid="sidebar-split"] ~ div.absolute.left-0.top-0 .agy-button-icon-lg:not(:disabled),
+  [data-testid="sidebar-split"] ~ div.absolute.right-0 .agy-button-icon-lg:not(:disabled)
+):hover {
+  background-image: linear-gradient(to bottom, var(--pl-btn-hover-top), var(--pl-btn-hover-bot)) !important;
+  color: var(--pl-fg) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"][data-pl-tactile-hdr="on"] :is(
+  [data-testid="app-icon-new-conversation-button"],
+  [data-testid="sidebar-toggle"],
+  [data-testid="sidebar-search-button"],
+  [data-testid="titlebar-more-actions"],
+  [data-testid="toggle-overview-panel"],
+  [data-testid="toggle-maximize-pane"],
+  [data-testid="toggle-aux-sidebar"],
+  [data-testid="sidebar-split"] ~ div.absolute.left-0.top-0 .agy-button-icon-lg:not(:disabled),
+  [data-testid="sidebar-split"] ~ div.absolute.right-0 .agy-button-icon-lg:not(:disabled)
+):active {
+  background-image: linear-gradient(to bottom, var(--pl-btn-active-top), var(--pl-btn-active-bot)) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.28) !important;
+}
+
+/* GTK4 / Pantheon linked segmented [←|→] history pair (beats tactile-hdr specificity) */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .pl-linked-nav {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0 !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"][data-pl-tactile-hdr="on"] [data-testid="sidebar-split"] ~ div.absolute.left-0.top-0 .pl-linked-nav > button.agy-button-icon-lg:first-child,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .pl-linked-nav > button:first-child {
+  border-radius: 4px 0 0 4px !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"][data-pl-tactile-hdr="on"] [data-testid="sidebar-split"] ~ div.absolute.left-0.top-0 .pl-linked-nav > button.agy-button-icon-lg:last-child,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .pl-linked-nav > button:last-child {
+  border-radius: 0 4px 4px 0 !important;
+  border-left-width: 0 !important;
+}
+
+/* Hide redundant magnifying glass icon (must beat left-cluster :is specificity) */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"][data-pl-has-search="on"] [data-testid="sidebar-split"] ~ div.absolute.left-0.top-0 [data-testid="sidebar-search-button"],
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"][data-pl-has-search="on"] [data-testid="sidebar-search-button"] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Centered Lutris rounded-rectangle Search Bar */
+#pl-lutris-search-wrap {
+  flex: 1 1 auto !important;
+  min-width: 160px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 16px !important;
+  app-region: drag;
+  -webkit-app-region: drag;
+}
+
+#pl-lutris-search {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  height: 26px !important;
+  width: min(100%, 480px) !important;
+  min-width: 160px !important;
+  padding: 0 9px !important;
+  border-radius: var(--pl-r-entry) !important;
+  background-color: var(--pl-entry) !important;
+  background-image: none !important;
+  border: 1px solid var(--pl-entry-border) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.16), 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+  color: var(--pl-fg-muted) !important;
+  font-family: var(--pl-font-sans) !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  cursor: pointer !important;
+  user-select: none !important;
+  app-region: no-drag !important;
+  -webkit-app-region: no-drag !important;
+  transition: border-color 100ms ease, background-color 100ms ease !important;
+}
+
+#pl-lutris-search:hover {
+  background-color: var(--pl-entry-focus) !important;
+  border-color: var(--pl-steel-top) !important;
+}
+
+#pl-lutris-search .pl-search-icon {
+  width: 13px !important;
+  height: 13px !important;
+  flex-shrink: 0 !important;
+  opacity: 0.72 !important;
+}
+
+#pl-lutris-search .pl-search-label {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  text-align: left !important;
+  color: var(--pl-fg-placeholder) !important;
+}
+
+#pl-lutris-search .pl-search-kbd {
+  flex-shrink: 0 !important;
+  font-family: var(--pl-font-mono) !important;
+  font-size: 10px !important;
+  line-height: 1 !important;
+  padding: 2px 5px !important;
+  border-radius: var(--pl-r-keycap) !important;
+  background-color: var(--pl-chip) !important;
+  color: var(--pl-fg-muted) !important;
+}
+
+/* =========================================================================
+ * 5. Left Navigation Sidebar (True Lutris Flat Rail & Single Icon Datum)
+ * ========================================================================= */
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="sidebar-split"] > div:first-child,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="sidebar-split"] > div:first-child > div,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="sidebar-split"] .bg-sidebar,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .bg-sidebar {
+  background-color: var(--pl-sidebar) !important;
+  background-image: none !important;
+}
+
+/* Exact 1px vertical divider running unbroken from menu bar straight to bottom */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="sidebar-split"] > div:nth-child(2) {
+  background-color: var(--pl-hairline) !important;
+  width: 1px !important;
+  z-index: 30 !important;
+}
+
+/* Top nav group — borderless flat Lutris rows, aligned to EXACT 18.0px icon datum */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="sidebar-navigation-items"] {
+  padding: 6px 0 4px 0 !important;
+  gap: 2px !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="sidebar-navigation-items"] > *,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="new-conversation-button"],
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="automations-button"],
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="plugins-button"] {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-radius: var(--pl-r-nav) !important;
+  min-height: 30px !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  color: var(--pl-fg-sec) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="sidebar-navigation-items"] > a,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="sidebar-navigation-items"] > button {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 10px 0 10px !important;
+  gap: 10px !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="plugins-button"] {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 10px 0 10px !important;
+  gap: 10px !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="sidebar-navigation-items"] > a:hover,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="sidebar-navigation-items"] > button:hover {
+  background-color: var(--pl-sidebar-hover) !important;
+  color: var(--pl-fg) !important;
+}
+
+/* Conversation list container spacing */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="conversation-list-sidebar"] {
+  padding-top: 6px !important;
+}
+
+/* Lutris bold section headers — full edge-to-edge divider across sidebar (x=0..256) */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="conversation-list-sidebar"] > div > div.bg-sidebar {
+  background-color: var(--pl-sidebar) !important;
+}
+
+/* Lutris / Pantheon unified section headers — exact same #171717 hairline DNA as HeaderBar & sidebar rail */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="section-header"] > div {
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+  color: var(--pl-fg-sec) !important;
+  background-color: var(--pl-sidebar) !important;
+  border-top: none !important;
+  border-bottom: 1px solid var(--pl-hairline) !important;
+  padding: 8px 16px 5px 18px !important;
+  margin: 6px -8px 4px -8px !important;
+  border-radius: 0 !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.045) !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"][data-pl-mode="light"] [data-testid="section-header"] > div {
+  border-bottom-color: var(--pl-hairline) !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.75) !important;
+}
+
+/* Keep single razor-sharp #1f1f1f vertical divider (no double line from sash hover bar) */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="sidebar-sash"] > div > div {
+  background-color: transparent !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="sidebar-sash"]:hover > div > div {
+  background-color: var(--pl-steel-top) !important;
+  opacity: 0.55 !important;
+}
+
+/* Subtle section chevron caret */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="section-header"] .pl-sec-caret {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin-right: 7px;
+  flex-shrink: 0;
+  border-left: 3.5px solid transparent;
+  border-right: 3.5px solid transparent;
+  border-top: 4.5px solid var(--pl-fg-sec);
+  opacity: 0.80;
+}
+
+/* Project header — snapped to the same 18px left icon datum */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="project-header"] {
+  border-radius: var(--pl-r-nav) !important;
+  color: var(--pl-fg-sec) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  min-height: 29px !important;
+  padding: 0 8px 0 10px !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="project-header"]:hover {
+  background-color: var(--pl-sidebar-hover) !important;
+  color: var(--pl-fg) !important;
+}
+
+/* Crisp compact sidebar action icon buttons (fixes #32 crushed '⋮' SVG + giant focus ring) */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] :is(
+  [data-testid="project-header-actions"] button,
+  [data-testid="conversation-kebab"],
+  [data-testid="sidebar-add-project-button"],
+  [data-testid="customize-sidebar-button"]
+) {
+  width: 22px !important;
+  height: 22px !important;
+  min-width: 22px !important;
+  min-height: 22px !important;
+  padding: 0 !important;
+  border-radius: var(--pl-r-btn) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background-color: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  color: var(--pl-fg-muted) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] :is(
+  [data-testid="project-header-actions"] button,
+  [data-testid="conversation-kebab"],
+  [data-testid="sidebar-add-project-button"],
+  [data-testid="customize-sidebar-button"]
+):hover {
+  background-color: var(--pl-sidebar-hover) !important;
+  color: var(--pl-fg) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] :is(
+  [data-testid="project-header-actions"] button,
+  [data-testid="conversation-kebab"],
+  [data-testid="sidebar-add-project-button"],
+  [data-testid="customize-sidebar-button"]
+):is(:focus, :focus-visible) {
+  outline: none !important;
+  box-shadow: none !important;
+  background-color: var(--pl-sidebar-hover) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] :is(
+  [data-testid="project-header-actions"] button,
+  [data-testid="conversation-kebab"],
+  [data-testid="sidebar-add-project-button"],
+  [data-testid="customize-sidebar-button"]
+) svg {
+  width: 15px !important;
+  height: 15px !important;
+  flex-shrink: 0 !important;
+}
+
+/* Conversation rows — pure calm Lutris #242424 recessed band, ZERO border/shadow */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="conversation-row-sidebar"],
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-sidebar-row {
+  border-radius: var(--pl-r-nav) !important;
+  min-height: 29px !important;
+  color: var(--pl-fg-sec) !important;
+  font-size: 12.5px !important;
+  border: none !important;
+  box-shadow: none !important;
+  background-image: none !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="conversation-row-sidebar"]::before,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="conversation-row-sidebar"]::after {
+  content: none !important;
+  display: none !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="conversation-row-sidebar"]:hover:not([data-selected="true"]) {
+  background-color: var(--pl-sidebar-hover) !important;
+  --row-bg: var(--pl-sidebar-hover) !important;
+  color: var(--pl-fg) !important;
+}
+
+/* Snap unnested conversation row text to the 18.0px sidebar icon datum */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="conversation-list-sidebar"] [data-testid="conversation-row-sidebar"] {
+  padding-left: 10px !important;
+}
+
+/* Match sidebar "再显示 N 项" (Show more) row to 12.5px / 4px nav style — never hit icon buttons like '⋮' */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="conversation-list-sidebar"] button[class*="text-muted-foreground"]:not([data-testid]):not(.agy-button-icon):not(.agy-button-icon-sm):not(.agy-button-icon-lg) {
+  font-size: 12.5px !important;
+  font-weight: 450 !important;
+  border-radius: var(--pl-r-nav) !important;
+  min-height: 28px !important;
+  padding: 4px 10px !important;
+  transition: background-color 90ms ease, color 90ms ease !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="conversation-list-sidebar"] button[class*="text-muted-foreground"]:not([data-testid]):not(.agy-button-icon):not(.agy-button-icon-sm):not(.agy-button-icon-lg):hover {
+  background-color: var(--pl-sidebar-hover) !important;
+  color: var(--pl-fg) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"][data-pl-recessed-sb="on"] [data-testid="conversation-row-sidebar"][data-selected="true"] {
+  background-color: var(--pl-sidebar-selected) !important;
+  --row-bg: var(--pl-sidebar-selected) !important;
+  color: var(--pl-fg) !important;
+  font-weight: 500 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Bottom Settings row aligned to EXACT 18.0px icon datum & matching 12.5px / 500 nav typography */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="settings-button"] {
+  border-radius: var(--pl-r-nav) !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 10px 0 10px !important;
+  min-height: 30px !important;
+  gap: 10px !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  color: var(--pl-fg-sec) !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="settings-button"] > span {
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="settings-button"]:hover {
+  background-color: var(--pl-sidebar-hover) !important;
+  color: var(--pl-fg) !important;
+}
+
+/* Shortcut keycaps in sidebar */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-shortcut-keycap,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="new-conversation-shortcut"],
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="sidebar-row-shortcut-badge"] {
+  font-family: var(--pl-font-mono) !important;
+  font-size: 10px !important;
+  border-radius: var(--pl-r-keycap) !important;
+  background-color: var(--pl-chip) !important;
+  color: var(--pl-fg-muted) !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* =========================================================================
+ * 6. Conversation Stream, User Bubbles & Code Blocks
+ * ========================================================================= */
+
+/* Authentic Pantheon 8 matte slate-steel blue user message bubble */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="user-message-bubble"],
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-user-bubble {
+  background-color: var(--pl-bubble-user-bot) !important;
+  background-image: linear-gradient(to bottom, var(--pl-bubble-user-top), var(--pl-bubble-user-bot)) !important;
+  border: 1px solid var(--pl-bubble-user-border) !important;
+  border-radius: var(--pl-r-card) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 1px 3px rgba(0, 0, 0, 0.22) !important;
+  color: #ffffff !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="user-message-bubble"] *,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-user-bubble * {
+  color: #ffffff !important;
+}
+
+/* Crisp opaque floating scroll-to-bottom button (respects hidden state at bottom!) */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-scroll-bottom {
+  background-color: var(--pl-btn-bg) !important;
+  background-image: linear-gradient(to bottom, var(--pl-btn-top), var(--pl-btn-bot)) !important;
+  border: 1px solid var(--pl-btn-border) !important;
+  border-radius: 999px !important;
+  box-shadow: inset 0 1px 0 var(--pl-btn-inset), 0 4px 12px rgba(0, 0, 0, 0.45) !important;
+  color: var(--pl-fg) !important;
+  margin-bottom: 8px !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-scroll-bottom.opacity-0,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-scroll-bottom[aria-hidden="true"] {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-user-bubble-frame {
+  border-radius: var(--pl-r-card) !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] pre,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="agent-response"] pre {
+  background-color: var(--pl-code-bg) !important;
+  border: 1px solid rgba(0, 0, 0, 0.34) !important;
+  border-radius: var(--pl-r-card) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.14) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] :not(pre) > code {
+  background-color: var(--pl-code-bg) !important;
+  border: 1px solid var(--pl-border-row) !important;
+  border-radius: 3px !important;
+  padding: 0.08em 0.34em !important;
+}
+
+/* Changed-files diff summary card — unified 6px Pantheon card (collapsed & expanded) */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="changed-files-card"]:has(> div:nth-child(2)) {
+  border-radius: var(--pl-r-card) !important;
+  border: 1px solid rgba(0, 0, 0, 0.44) !important;
+  background-color: var(--pl-card) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  overflow: hidden !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="changed-files-card-header"] {
+  background-color: var(--pl-card) !important;
+  background-image: none !important;
+  border: 1px solid rgba(0, 0, 0, 0.40) !important;
+  border-radius: var(--pl-r-card) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  padding: 7px 10px 7px 12px !important;
+  gap: 8px !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="changed-files-card"]:has(> div:nth-child(2)) > [data-testid="changed-files-card-header"] {
+  border: none !important;
+  border-bottom: 1px solid var(--pl-hairline) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background-color: var(--pl-header-top) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="changed-files-card"] > div:nth-child(2) > div {
+  border: none !important;
+  border-radius: 0 !important;
+  background-color: var(--pl-card) !important;
+  padding: 4px 6px !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="changed-files-card-file"] {
+  border-radius: var(--pl-r-nav) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="changed-files-card-file"]:hover {
+  background-color: var(--pl-hover) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"][data-pl-mode="light"] [data-testid="changed-files-card-header"] {
+  border-color: rgba(0, 0, 0, 0.14) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="changed-files-card-review"] {
+  height: 26px !important;
+  min-height: 26px !important;
+  padding: 0 10px !important;
+  border-radius: var(--pl-r-btn) !important;
+  background-color: var(--pl-btn-bg) !important;
+  background-image: linear-gradient(to bottom, var(--pl-btn-top), var(--pl-btn-bot)) !important;
+  border: 1px solid var(--pl-btn-border) !important;
+  box-shadow: inset 0 1px 0 var(--pl-btn-inset) !important;
+  color: var(--pl-fg) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  gap: 5px !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="changed-files-card-review"]:hover {
+  background-image: linear-gradient(to bottom, var(--pl-btn-hover-top), var(--pl-btn-hover-bot)) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="changed-files-card-review"]:active {
+  background-image: linear-gradient(to bottom, var(--pl-btn-active-top), var(--pl-btn-active-bot)) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="agent-response"] a {
+  color: var(--pl-accent-text) !important;
+}
+
+/* =========================================================================
+ * 7. Composer Card & Pixel-Uniform Footer Controls (28px height, 6px gap)
+ * ========================================================================= */
+
+/* Queued messages card above composer — match 6px Pantheon card geometry */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="agent-input-box"] > div:first-child > div {
+  border-radius: var(--pl-r-card) !important;
+  background-color: var(--pl-card) !important;
+  border: 1px solid var(--pl-entry-border) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  overflow: hidden !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="agent-input-box"] > div:first-child button {
+  border-radius: var(--pl-r-btn) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .surface-composer {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .surface-composer::before,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .surface-composer::after,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .surface-composer-card::before,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .surface-composer-card::after {
+  display: none !important;
+  content: none !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .surface-composer-card {
+  background-color: var(--pl-card) !important;
+  background-image: none !important;
+  border: 1px solid var(--pl-entry-border) !important;
+  border-radius: var(--pl-r-card) !important;
+  box-shadow: var(--pl-shadow-composer) !important;
+  transition: border-color 110ms ease !important;
+}
+
+/* Clean single crisp 1px focus line — no thick fuzzy neon ring */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .surface-composer-card:focus-within {
+  border-color: var(--pl-steel-top) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 2px 8px rgba(0, 0, 0, 0.22) !important;
+}
+
+/* Footer bar: enforce exact uniform 6px spacing across both left & right groups */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-composer-footer {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  padding: 6px 8px 8px 8px !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-composer-footer > div {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+/* Every footer button: exact 28px height, 0 stray margin, crisp 4px radius */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-composer-footer button {
+  height: 28px !important;
+  min-height: 28px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  border-radius: var(--pl-r-btn) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Language-agnostic structural selectors so zh-CN aria-labels never break '+' or mic styling */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-composer-footer > div:first-child > button:first-child,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-composer-footer button[aria-label="Add context"],
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-composer-footer button[aria-label="添加到上下文"] {
+  width: 28px !important;
+  min-width: 28px !important;
+  padding: 0 !important;
+  background-color: var(--pl-chip) !important;
+  border: 1px solid var(--pl-border-row) !important;
+  color: var(--pl-fg-sec) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="model-selector-trigger"],
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="permissions-selector-trigger"] {
+  padding: 0 8px !important;
+  gap: 5px !important;
+  background-color: var(--pl-chip) !important;
+  border: 1px solid var(--pl-border-row) !important;
+  color: var(--pl-fg-sec) !important;
+  font-size: 12px !important;
+}
+
+/* Neutralize circular wrapper behind voice-start-button without shifting alignment or doubling hover borders */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] :is(div, span):has(> [data-testid="voice-start-button"]) {
+  background-color: transparent !important;
+  background-image: none !important;
+  border-radius: var(--pl-r-btn) !important;
+  border: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  color: var(--pl-fg-muted) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] :is(div, span):has(> [data-testid="voice-start-button"]) svg {
+  color: currentColor !important;
+  fill: currentColor !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-composer-footer button[aria-label="Record voice memo"],
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-composer-footer button[aria-label="录制语音备忘录"],
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="voice-start-button"] {
+  width: 28px !important;
+  min-width: 28px !important;
+  padding: 0 !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  color: var(--pl-fg-muted) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-composer-footer > div:first-child > button:first-child:hover,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-composer-footer button[aria-label="Add context"]:hover,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-composer-footer button[aria-label="添加到上下文"]:hover,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="model-selector-trigger"]:hover,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="permissions-selector-trigger"]:hover,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-composer-footer button[aria-label="Record voice memo"]:hover,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-composer-footer button[aria-label="录制语音备忘录"]:hover,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="voice-start-button"]:hover {
+  background-color: var(--pl-chip-hover) !important;
+  border-color: var(--pl-border-row) !important;
+  color: var(--pl-fg) !important;
+}
+
+/* Primary Send button — sole steel-blue tactile button */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="send-button"],
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-send-button {
+  width: 28px !important;
+  min-width: 28px !important;
+  padding: 0 !important;
+  background-color: var(--pl-steel-bg) !important;
+  background-image: linear-gradient(to bottom, var(--pl-steel-top), var(--pl-steel-bot)) !important;
+  border: 1px solid var(--pl-steel-border) !important;
+  box-shadow: inset 0 1px 0 var(--pl-steel-inset) !important;
+  color: #ffffff !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="send-button"]:hover:not(:disabled),
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-send-button:hover:not(:disabled) {
+  background-image: linear-gradient(to bottom, var(--pl-steel-hover-top), var(--pl-steel-hover-bot)) !important;
+}
+
+/* Cancel/Stop button — calm tactile neutral button with crimson stop dot */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="input-cancel-button"] {
+  width: 28px !important;
+  min-width: 28px !important;
+  padding: 0 !important;
+  background-color: var(--pl-btn-bg) !important;
+  background-image: linear-gradient(to bottom, var(--pl-btn-top), var(--pl-btn-bot)) !important;
+  border: 1px solid var(--pl-btn-border) !important;
+  box-shadow: inset 0 1px 0 var(--pl-btn-inset) !important;
+  color: var(--pl-danger) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="input-cancel-button"]:hover {
+  background-image: linear-gradient(to bottom, var(--pl-btn-hover-top), var(--pl-btn-hover-bot)) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="input-cancel-button"] > div,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="input-cancel-button"] svg {
+  color: var(--pl-danger) !important;
+  fill: var(--pl-danger) !important;
+}
+
+/* =========================================================================
+ * 8. Right Aux Panel (Seamless HeaderBar, Single Divider & Lutris Controls)
+ * ========================================================================= */
+
+/* Continuous 40px HeaderBar across expanded right panel */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-side-panel-strip] {
+  height: 40px !important;
+  min-height: 40px !important;
+  box-sizing: border-box !important;
+  background-color: var(--pl-header) !important;
+  background-image: linear-gradient(to bottom, var(--pl-header-top), var(--pl-header)) !important;
+  border-bottom: 1px solid var(--pl-hairline) !important;
+  box-shadow: inset 0 1px 0 var(--pl-highlight-top) !important;
+  border-radius: 0 !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-side-panel-strip]::before,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-side-panel-strip]::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Flat right aux panel body with zero ghost card rim */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-side-panel-body] {
+  background-color: var(--pl-card) !important;
+  background-image: none !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+}
+
+/* Single crisp 1px #1f1f1f vertical divider between main pane & aux panel */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="aux-pane-split"] > div:nth-child(2) {
+  background-color: var(--pl-hairline) !important;
+  width: 1px !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-sheet[data-side-panel-docked] [data-testid="aux-pane-split"] > div:nth-child(2) {
+  background-color: var(--pl-hairline) !important;
+  width: 1px !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="side-panel-sash"],
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-split-sash] {
+  background-color: transparent !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="side-panel-sash"] > div > div {
+  background-color: transparent !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="side-panel-sash"]:hover > div > div {
+  background-color: var(--pl-steel-top) !important;
+  opacity: 0.55 !important;
+}
+
+/* Lutris-style 5px rounded-rectangle URL / search entry inside right aux panel */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-side-panel-body] input[type="text"],
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-side-panel-body] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]) {
+  border-radius: var(--pl-r-entry) !important;
+  background-color: var(--pl-entry) !important;
+  border: 1px solid var(--pl-entry-border) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.16) !important;
+  color: var(--pl-fg) !important;
+  outline: none !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-side-panel-body] input:focus,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-side-panel-body] div:has(> input):focus-within {
+  border-color: var(--pl-steel-top) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.16) !important;
+  outline: none !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-side-panel-body] div:has(> input) {
+  border-radius: var(--pl-r-entry) !important;
+  background-color: var(--pl-entry) !important;
+  border: 1px solid var(--pl-entry-border) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.16) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-side-panel-body] div:has(> input) input:not([type="checkbox"]):not([type="radio"]):not([type="file"]) {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* Right Aux New Tab menu rows & customize button — tighten to 4px Pantheon geometry */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-side-panel-body] button.rounded-lg {
+  border-radius: var(--pl-r-nav) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-side-panel-body] button[class*="rounded-full"]:not([role="switch"]) {
+  border-radius: var(--pl-r-btn) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-aux-tab {
+  border-radius: var(--pl-r-nav) !important;
+  color: var(--pl-fg-muted) !important;
+  font-size: 12px !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+}
+
+/* Calm flat recessed Lutris HeaderBar tab — zero curved blue bottom arc */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-aux-tab.bg-secondary,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-aux-tab[data-active="true"],
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .agy-aux-tab[aria-selected="true"] {
+  background-color: var(--pl-sidebar-selected) !important;
+  background-image: none !important;
+  color: var(--pl-fg) !important;
+  font-weight: 500 !important;
+  border: 1px solid rgba(0, 0, 0, 0.44) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"][data-pl-mode="light"] .agy-aux-tab.bg-secondary,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"][data-pl-mode="light"] .agy-aux-tab[data-active="true"],
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"][data-pl-mode="light"] .agy-aux-tab[aria-selected="true"] {
+  border-color: rgba(0, 0, 0, 0.16) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-side-panel-strip] button[class*="rounded-full"] {
+  border-radius: var(--pl-r-btn) !important;
+}
+
+/* Comfortable spacing between aux tab and '+' new-tab button */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-side-panel-strip] button:is([aria-label*="新标签"], [aria-label*="New tab" i]) {
+  margin-left: 4px !important;
+  border-radius: var(--pl-r-btn) !important;
+}
+
+/* Unified Pantheon 8 popover outer frame (6px pad, 10px radius, zero double frames) */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] :is(
+  [data-radix-popper-content-wrapper] > *,
+  [role="menu"],
+  [role="listbox"],
+  [data-testid="hover-card-content"],
+  [role="dialog"]:not(.settings-modal-container),
+  .agy-overlay
+) {
+  background-color: var(--pl-popover-bot) !important;
+  background-image: linear-gradient(to bottom, var(--pl-popover-top), var(--pl-popover-bot)) !important;
+  border: 1px solid var(--pl-btn-border) !important;
+  border-radius: var(--pl-r-popover) !important;
+  box-shadow: var(--pl-shadow-popover) !important;
+  color: var(--pl-fg) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] :is([role="menu"], [role="listbox"], .agy-overlay) {
+  padding: 6px !important;
+}
+
+/* Eliminate double nested popover frame & shadow (e.g. model-selector-panel inside role=menu) */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] :is([role="menu"], [role="listbox"], .agy-overlay) :is([role="menu"], [role="listbox"], [data-testid="model-selector-panel"], .agy-overlay) {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+/* Uniform balanced popover header padding & subtle separator */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] :is([role="menu"], .agy-overlay) :is([role="presentation"], [data-testid="model-selector-header"]) {
+  padding: 5px 8px 6px 8px !important;
+  margin-bottom: 2px !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  color: var(--pl-fg-dim) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="model-selector-header"] {
+  border-bottom: 1px solid var(--pl-hairline) !important;
+  margin-bottom: 4px !important;
+}
+
+/* Unified crisp #171717 separators inside popovers */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] :is([role="menu"], [role="listbox"], .agy-overlay) :is([role="separator"], hr, .border-t) {
+  border-color: var(--pl-hairline) !important;
+}
+
+/* Crisp 4px understated badge chips inside popovers (新建 / 遵循设置) */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] :is([role="menu"], [role="listbox"], .agy-overlay) .rounded-full.px-1\.5 {
+  border-radius: var(--pl-r-btn) !important;
+  padding: 1px 6px !important;
+  font-size: 11px !important;
+}
+
+/* Readable steel link/action color inside popovers (e.g. Drive -> 去配置) */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] :is([role="menu"], [role="listbox"], .agy-overlay) .text-primary {
+  color: var(--pl-accent-text) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] :is([role="menuitem"], [role="option"]) {
+  border-radius: 5px !important;
+  padding: 6px 8px !important;
+  color: var(--pl-fg-sec) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] :is(
+  [role="menuitem"]:hover,
+  [role="menuitem"][data-highlighted],
+  [role="option"]:hover,
+  [role="option"][aria-selected="true"]
+) {
+  background-color: var(--pl-steel-bg) !important;
+  background-image: linear-gradient(to bottom, var(--pl-steel-top), var(--pl-steel-bot)) !important;
+  color: #ffffff !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] :is(
+  [role="menuitem"]:hover,
+  [role="menuitem"][data-highlighted],
+  [role="option"]:hover,
+  [role="option"][aria-selected="true"]
+) :is(*, .text-muted-foreground, .text-secondary-foreground) {
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+/* =========================================================================
+ * 9. Settings Modal (Pantheon 8 × Lutris Preferences)
+ * ========================================================================= */
+
+/* Subtle dim backdrop scrim behind Settings modal */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-backdrop {
+  background-color: rgba(0, 0, 0, 0.44) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"][data-pl-mode="light"] .settings-modal-backdrop {
+  background-color: rgba(0, 0, 0, 0.24) !important;
+}
+
+/* Modal window shell — flat #303030 canvas, crisp #171717 border, no popover gradient */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container {
+  background-color: var(--pl-canvas) !important;
+  background-image: none !important;
+  border: 1px solid var(--pl-hairline) !important;
+  border-radius: 10px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 12px 36px rgba(0, 0, 0, 0.56),
+    0 2px 8px rgba(0, 0, 0, 0.36) !important;
+  color: var(--pl-fg) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"][data-pl-mode="light"] .settings-modal-container {
+  border-color: rgba(0, 0, 0, 0.20) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.90),
+    0 12px 32px rgba(0, 0, 0, 0.22),
+    0 2px 8px rgba(0, 0, 0, 0.10) !important;
+}
+
+/* Main right pane background (#303030 dark / #fafafa light) */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container > div.flex-1,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container > div.flex-1 > div,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container .overflow-auto {
+  background-color: var(--pl-canvas) !important;
+  background-image: none !important;
+}
+
+/* Crisp close '×' button using elementary window-close-symbolic mask */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container > button[aria-label="关闭"],
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container > button[aria-label="Close"] {
+  width: 26px !important;
+  height: 26px !important;
+  min-width: 26px !important;
+  min-height: 26px !important;
+  padding: 0 !important;
+  border-radius: var(--pl-r-btn) !important;
+  background-color: var(--pl-canvas) !important;
+  background-image: none !important;
+  border: 1px solid transparent !important;
+  box-shadow: 0 0 0 4px var(--pl-canvas) !important;
+  color: var(--pl-fg-muted) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  top: 14px !important;
+  right: 16px !important;
+  z-index: 40 !important;
+  transition: background-color 100ms ease, border-color 100ms ease, color 100ms ease !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container > button[aria-label="关闭"] svg,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container > button[aria-label="Close"] svg {
+  display: none !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container > button[aria-label="关闭"]::before,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container > button[aria-label="Close"]::before {
+  content: "" !important;
+  display: block !important;
+  width: 14px !important;
+  height: 14px !important;
+  background-color: currentColor !important;
+  -webkit-mask-repeat: no-repeat !important;
+  -webkit-mask-position: center !important;
+  -webkit-mask-size: contain !important;
+  mask-repeat: no-repeat !important;
+  mask-position: center !important;
+  mask-size: contain !important;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M7.58 6.08c-.383 0-.767.147-1.06.44a1.498 1.498 0 0 0 0 2.122L9.88 12l-3.36 3.359a1.498 1.498 0 0 0 0 2.12 1.498 1.498 0 0 0 2.121 0L12 14.12l3.36 3.359a1.498 1.498 0 0 0 2.12 0 1.498 1.498 0 0 0 0-2.12L14.12 12l3.36-3.358a1.498 1.498 0 0 0 0-2.121 1.498 1.498 0 0 0-2.121 0L12 9.88 8.64 6.52a1.494 1.494 0 0 0-1.06-.44z'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M7.58 6.08c-.383 0-.767.147-1.06.44a1.498 1.498 0 0 0 0 2.122L9.88 12l-3.36 3.359a1.498 1.498 0 0 0 0 2.12 1.498 1.498 0 0 0 2.121 0L12 14.12l3.36 3.359a1.498 1.498 0 0 0 2.12 0 1.498 1.498 0 0 0 0-2.12L14.12 12l3.36-3.358a1.498 1.498 0 0 0 0-2.121 1.498 1.498 0 0 0-2.121 0L12 9.88 8.64 6.52a1.494 1.494 0 0 0-1.06-.44z'/%3E%3C/svg%3E") !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container > button[aria-label="关闭"]:hover,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container > button[aria-label="Close"]:hover {
+  background-color: var(--pl-btn-bg) !important;
+  background-image: linear-gradient(to bottom, var(--pl-btn-top), var(--pl-btn-bot)) !important;
+  border-color: var(--pl-btn-border) !important;
+  box-shadow: inset 0 1px 0 var(--pl-btn-inset) !important;
+  color: var(--pl-fg) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container > button[aria-label="关闭"]:active,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container > button[aria-label="Close"]:active {
+  background-image: linear-gradient(to bottom, var(--pl-btn-active-top), var(--pl-btn-active-bot)) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.28) !important;
+}
+
+/* Flat #262626 Settings sidebar with crisp #171717 right divider */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="settings-sidebar"] {
+  background-color: var(--pl-sidebar) !important;
+  background-image: none !important;
+  border-right: 1px solid var(--pl-hairline) !important;
+  box-sizing: border-box !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="settings-sidebar"] .sticky {
+  background-color: var(--pl-sidebar) !important;
+  padding: 12px 10px 8px 10px !important;
+  z-index: 10 !important;
+}
+
+/* Lutris 5px rounded-rect Search settings entry (no bloated pill!) */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="settings-sidebar"] .agy-field:has([data-testid="settings-search-input"]),
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container .agy-field:has(input[type="text"]) {
+  height: 28px !important;
+  min-height: 28px !important;
+  border-radius: var(--pl-r-entry) !important;
+  background-color: var(--pl-entry) !important;
+  background-image: none !important;
+  border: 1px solid var(--pl-entry-border) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.16), 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+  outline: none !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="settings-sidebar"] .agy-field:has([data-testid="settings-search-input"]):focus-within,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container .agy-field:has(input[type="text"]):focus-within {
+  background-color: var(--pl-entry-focus) !important;
+  border-color: var(--pl-steel-top) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.14) !important;
+  outline: none !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="settings-search-input"] {
+  font-size: 12.5px !important;
+  color: var(--pl-fg) !important;
+  border-radius: var(--pl-r-entry) !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="settings-search-input"]::placeholder {
+  color: var(--pl-fg-placeholder) !important;
+}
+
+/* Settings sidebar section headings */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="settings-sidebar"] :is(h1, h2) {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  color: var(--pl-fg-dim) !important;
+  padding: 6px 8px 2px 10px !important;
+  margin: 0 !important;
+}
+
+/* Settings sidebar nav rows — calm #1b1b1b selected band, ZERO glowing blue border ring! */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid^="settings-nav-item-"] {
+  border-radius: var(--pl-r-nav) !important;
+  min-height: 28px !important;
+  padding: 4px 8px !important;
+  gap: 8px !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  color: var(--pl-fg-sec) !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background-image: none !important;
+  transition: background-color 100ms ease, color 100ms ease !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid^="settings-nav-item-"]:not([data-testid="settings-nav-item-Account"]) {
+  height: 28px !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid^="settings-nav-item-"]:hover {
+  background-color: var(--pl-sidebar-hover) !important;
+  color: var(--pl-fg) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid^="settings-nav-item-"].bg-sidebar-secondary,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid^="settings-nav-item-"][aria-current="page"],
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid^="settings-nav-item-"][data-active="true"] {
+  background-color: var(--pl-sidebar-selected) !important;
+  color: var(--pl-fg) !important;
+  font-weight: 500 !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid^="settings-nav-item-"]:focus,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid^="settings-nav-item-"]:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid^="settings-nav-item-"] svg {
+  width: 15px !important;
+  height: 15px !important;
+  flex-shrink: 0 !important;
+  opacity: 0.82 !important;
+}
+
+/* Bottom Account card divider & alignment */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="settings-sidebar"] > div:last-child {
+  border-top: 1px solid var(--pl-hairline) !important;
+  padding: 6px 0 !important;
+  background-color: var(--pl-sidebar) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="settings-nav-item-Account"] {
+  padding: 6px 8px !important;
+  gap: 8px !important;
+  border-radius: var(--pl-r-nav) !important;
+}
+
+/* Main pane typography inside Settings */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container h2.text-2xl {
+  color: var(--pl-fg) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container h3 {
+  color: var(--pl-fg-sec) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+
+/* Grouped Settings cards — crisp #262626, 6px radius, 1px dark outer edge, 1px #171717 row separators */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container .agy-card {
+  background-color: var(--pl-card) !important;
+  background-image: none !important;
+  border: 1px solid rgba(0, 0, 0, 0.48) !important;
+  border-radius: var(--pl-r-card) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  overflow: hidden !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"][data-pl-mode="light"] .settings-modal-container .agy-card {
+  border-color: rgba(51, 51, 51, 0.14) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container .agy-card > :not([hidden]) ~ :not([hidden]) {
+  border-top-width: 1px !important;
+  border-top-style: solid !important;
+  border-top-color: var(--pl-hairline) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container .agy-card [data-testid="theme-code-preview-toggle"] {
+  border-radius: 0 !important;
+  background-color: transparent !important;
+  color: var(--pl-fg-muted) !important;
+  transition: background-color 100ms ease, color 100ms ease !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container .agy-card [data-testid="theme-code-preview-toggle"]:hover {
+  background-color: var(--pl-hover) !important;
+  color: var(--pl-fg) !important;
+}
+
+/* General tab radio layout cards (知识工作 / 软件工程) */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container [role="radio"].rounded-xl {
+  border-radius: var(--pl-r-card) !important;
+  background-color: var(--pl-card) !important;
+  background-image: none !important;
+  border: 1px solid rgba(0, 0, 0, 0.48) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  outline: none !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"][data-pl-mode="light"] .settings-modal-container [role="radio"].rounded-xl {
+  border-color: rgba(51, 51, 51, 0.14) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container [role="radio"].rounded-xl:hover {
+  background-color: var(--pl-card-hover) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container [role="radio"].rounded-xl[aria-checked="true"] {
+  background-color: rgba(70, 115, 158, 0.14) !important;
+  border-color: #46739e !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"][data-pl-accent="blueberry"] .settings-modal-container [role="radio"].rounded-xl[aria-checked="true"] {
+  background-color: rgba(54, 137, 230, 0.14) !important;
+  border-color: #3689e6 !important;
+}
+
+/* Tactile 4px Pantheon dropdowns inside Settings */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container .agy-select-trigger,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container button[role="combobox"] {
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 9px 0 10px !important;
+  border-radius: var(--pl-r-btn) !important;
+  background-color: var(--pl-btn-bg) !important;
+  background-image: linear-gradient(to bottom, var(--pl-btn-top), var(--pl-btn-bot)) !important;
+  border: 1px solid var(--pl-btn-border) !important;
+  box-shadow: inset 0 1px 0 var(--pl-btn-inset) !important;
+  color: var(--pl-fg-sec) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  outline: none !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container .agy-select-trigger:hover,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container button[role="combobox"]:hover {
+  background-image: linear-gradient(to bottom, var(--pl-btn-hover-top), var(--pl-btn-hover-bot)) !important;
+  color: var(--pl-fg) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container .agy-select-trigger[data-state="open"],
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container .agy-select-trigger:active,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container button[role="combobox"][data-state="open"],
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container button[role="combobox"]:active {
+  background-image: linear-gradient(to bottom, var(--pl-btn-active-top), var(--pl-btn-active-bot)) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.28) !important;
+}
+
+/* Color swatch inputs — 5px rounded-rect with crisp border & tabular mono hex */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container input.uppercase {
+  height: 28px !important;
+  min-height: 28px !important;
+  border-radius: var(--pl-r-entry) !important;
+  background-color: var(--pl-entry) !important;
+  border: 1px solid var(--pl-entry-border) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18) !important;
+  color: var(--pl-fg) !important;
+  font-family: var(--pl-font-mono) !important;
+  font-size: 12px !important;
+  font-variant-numeric: tabular-nums !important;
+  outline: none !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container input.uppercase:focus {
+  border-color: var(--pl-steel-top) !important;
+  background-color: var(--pl-entry-focus) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container button[aria-label*="color picker" i],
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container button[aria-label*="颜色选择器"] {
+  border-radius: 3px !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.30) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"][data-pl-mode="light"] .settings-modal-container button[aria-label*="color picker" i],
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"][data-pl-mode="light"] .settings-modal-container button[aria-label*="颜色选择器"] {
+  border-color: rgba(0, 0, 0, 0.22) !important;
+}
+
+/* GTK4-style linked segmented controls (窄/默认/宽/铺满, 主题风格, 对比度, 对话步骤, etc.) */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container [role="group"]:has(> button[aria-pressed]) {
+  display: inline-flex !important;
+  align-items: stretch !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  border-radius: var(--pl-r-btn) !important;
+  border: none !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container [role="group"]:has(> button[aria-pressed]) > button {
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 11px !important;
+  margin: 0 !important;
+  margin-left: -1px !important;
+  border-radius: 0 !important;
+  border: 1px solid var(--pl-btn-border) !important;
+  background-color: var(--pl-btn-bg) !important;
+  background-image: linear-gradient(to bottom, var(--pl-btn-top), var(--pl-btn-bot)) !important;
+  box-shadow: inset 0 1px 0 var(--pl-btn-inset) !important;
+  color: var(--pl-fg-sec) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  position: relative !important;
+  z-index: 0 !important;
+  outline: none !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container [role="group"]:has(> button[aria-pressed]) > button:first-child {
+  margin-left: 0 !important;
+  border-radius: 4px 0 0 4px !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container [role="group"]:has(> button[aria-pressed]) > button:last-child {
+  border-radius: 0 4px 4px 0 !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container [role="group"]:has(> button[aria-pressed]) > button:only-child {
+  border-radius: 4px !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container [role="group"]:has(> button[aria-pressed]) > button:hover:not([aria-pressed="true"]) {
+  background-image: linear-gradient(to bottom, var(--pl-btn-hover-top), var(--pl-btn-hover-bot)) !important;
+  color: var(--pl-fg) !important;
+  z-index: 1 !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container [role="group"]:has(> button[aria-pressed]) > button[aria-pressed="true"] {
+  background-color: #375f87 !important;
+  background-image: linear-gradient(to bottom, #46739e, #375f87) !important;
+  border-color: var(--pl-steel-border) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+  color: #ffffff !important;
+  z-index: 2 !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"][data-pl-accent="blueberry"] .settings-modal-container [role="group"]:has(> button[aria-pressed]) > button[aria-pressed="true"] {
+  background-color: #3689e6 !important;
+  background-image: linear-gradient(to bottom, #4f9ef0, #3682d6) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"][data-pl-mode="light"][data-pl-accent="steel"] .settings-modal-container [role="group"]:has(> button[aria-pressed]) > button[aria-pressed="true"] {
+  background-color: #467eb8 !important;
+  background-image: linear-gradient(to bottom, #548cc4, #3e74ad) !important;
+}
+
+/* Authentic Pantheon / elementary pill toggle switches */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container button[role="switch"] {
+  width: 40px !important;
+  height: 22px !important;
+  min-width: 40px !important;
+  min-height: 22px !important;
+  padding: 0 2px !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  box-sizing: border-box !important;
+  position: relative !important;
+  outline: none !important;
+  transition: background-color 140ms ease, border-color 140ms ease !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container button[role="switch"][aria-checked="false"] {
+  background-color: #202020 !important;
+  background-image: linear-gradient(to bottom, #1b1b1b, #232323) !important;
+  border: 1px solid rgba(0, 0, 0, 0.56) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.40), 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"][data-pl-mode="light"] .settings-modal-container button[role="switch"][aria-checked="false"] {
+  background-color: #dcdcdc !important;
+  background-image: linear-gradient(to bottom, #cfcfcf, #e2e2e2) !important;
+  border-color: rgba(0, 0, 0, 0.22) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.14), 0 1px 0 rgba(255, 255, 255, 0.80) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container button[role="switch"][aria-checked="true"] {
+  background-color: #375f87 !important;
+  background-image: linear-gradient(to bottom, #46739e, #375f87) !important;
+  border: 1px solid var(--pl-steel-border) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 1px 3px rgba(0, 0, 0, 0.18) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"][data-pl-accent="blueberry"] .settings-modal-container button[role="switch"][aria-checked="true"] {
+  background-color: #3689e6 !important;
+  background-image: linear-gradient(to bottom, #4f9ef0, #3682d6) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"][data-pl-mode="light"][data-pl-accent="steel"] .settings-modal-container button[role="switch"][aria-checked="true"] {
+  background-color: #467eb8 !important;
+  background-image: linear-gradient(to bottom, #548cc4, #3e74ad) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container button[role="switch"] > span {
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+  border-radius: 999px !important;
+  display: block !important;
+  box-sizing: border-box !important;
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container button[role="switch"][aria-checked="false"] > span {
+  background-color: #c8c8c8 !important;
+  background-image: linear-gradient(to bottom, #dadada, #b8b8b8) !important;
+  border: 1px solid rgba(0, 0, 0, 0.45) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 1px 2px rgba(0, 0, 0, 0.36) !important;
+  transform: translateX(0px) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"][data-pl-mode="light"] .settings-modal-container button[role="switch"][aria-checked="false"] > span {
+  background-color: #ffffff !important;
+  background-image: linear-gradient(to bottom, #ffffff, #f2f2f2) !important;
+  border-color: rgba(0, 0, 0, 0.24) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container button[role="switch"][aria-checked="true"] > span {
+  background-color: #ffffff !important;
+  background-image: linear-gradient(to bottom, #ffffff, #ededed) !important;
+  border: 1px solid rgba(0, 0, 0, 0.32) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.30) !important;
+  transform: translateX(18px) !important;
+}
+
+/* Range sliders inside Settings */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container input[type="range"] {
+  accent-color: var(--pl-steel-bg) !important;
+  background-color: #202020 !important;
+  border: 1px solid rgba(0, 0, 0, 0.45) !important;
+  height: 6px !important;
+  border-radius: 999px !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"][data-pl-mode="light"] .settings-modal-container input[type="range"] {
+  background-color: #dcdcdc !important;
+  border-color: rgba(0, 0, 0, 0.18) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container input[type="range"]::-webkit-slider-thumb {
+  background-color: #f0f0f0 !important;
+  border: 1px solid rgba(0, 0, 0, 0.48) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 1px 2px rgba(0, 0, 0, 0.35) !important;
+  width: 14px !important;
+  height: 14px !important;
+}
+
+/* Tactile standard action buttons inside Settings cards (exclude nav/switch/select/segmented/close) */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container .agy-card button:not([role="switch"]):not([role="combobox"]):not(.agy-select-trigger):not([data-testid="theme-code-preview-toggle"]):not([aria-label*="color picker" i]):not([aria-label*="颜色选择器"]):not([aria-pressed]):not([class*="hover:bg-transparent"]) {
+  border-radius: var(--pl-r-btn) !important;
+}
+
+/* Settings primary/secondary pill buttons (Environments + Add secret/variable, Feedback submit, etc.) */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container button:is(.agy-button-xs, .agy-button-sm, .agy-button-md, .agy-button-lg):not([role="switch"]):not([aria-pressed]) {
+  border-radius: var(--pl-r-btn) !important;
+}
+
+/* Plugins & Automations pages — crisp 4px buttons, 5px entries, 6px cards (also reinforce beyond --nux-radius-*) */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] :is(.agy-callout, .artifact-card, .agy-card) {
+  border-radius: var(--pl-r-card) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] :is(.agy-button-xs, .agy-button-sm, .agy-button-md, .agy-button-lg):not([role="switch"]) {
+  border-radius: var(--pl-r-btn) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] :is(.agy-field, div.agy-field) {
+  border-radius: var(--pl-r-entry) !important;
+}
+
+/* Steel-blue accent parity on Project tab token usage progress bars & links */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container :is(.bg-blue-500, .bg-sky-500, .bg-blue-400, .bg-sky-400, .bg-primary):not(button) {
+  background-color: var(--pl-steel-bg) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container :is(.text-blue-400, .text-blue-500, .text-sky-400, .text-sky-500) {
+  color: var(--pl-accent-text) !important;
+}
+
+/* Also eliminate rounded-full pill radii inside /customizations & /sidecars pages */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-main-content-body] button[class*="rounded-full"]:not([role="switch"]):not(.agy-scroll-bottom):not([aria-label*="scroll" i]) {
+  border-radius: var(--pl-r-btn) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-main-content-body] :is([role="tablist"], [role="group"], .agy-segmented):not([role="switch"]) {
+  border-radius: var(--pl-r-btn) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-main-content-body] :is([role="tablist"], [role="group"]) > button {
+  border-radius: 3px !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-main-content-body] :is(.rounded-xl, .rounded-2xl, .rounded-3xl) {
+  border-radius: var(--pl-r-card) !important;
+}
+
+/* Keep Ctrl+K search palette above Settings if triggered while Settings is open */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [role="dialog"]:not(.settings-modal-container) {
+  z-index: 6000 !important;
+}
+
+/* Reset focus outline inside Settings modal to crisp subtle steel line */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container :is(button, input, select, textarea):focus-visible {
+  outline: 1px solid var(--pl-steel-top) !important;
+  outline-offset: 1px !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container [data-testid^="settings-nav-item-"]:focus-visible,
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] .settings-modal-container [data-testid="settings-search-input"]:focus-visible {
+  outline: none !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="overlay-scrollbar-thumb"] {
+  background-color: rgba(255, 255, 255, 0.22) !important;
+  border-radius: 999px !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] [data-testid="overlay-scrollbar-thumb"]:hover {
+  background-color: rgba(255, 255, 255, 0.38) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"][data-pl-mode="light"] [data-testid="overlay-scrollbar-thumb"] {
+  background-color: rgba(0, 0, 0, 0.22) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"][data-pl-mode="light"] [data-testid="overlay-scrollbar-thumb"]:hover {
+  background-color: rgba(0, 0, 0, 0.38) !important;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"][data-pl-mode="light"] ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.20);
+  background-clip: padding-box;
+}
+
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] *:focus-visible {
+  outline-color: var(--pl-steel-top) !important;
+}
+
+/* Native checkbox/radio accent fallback inside modals (e.g. onboarding consent) */
+html[data-pantheon-lutris="on"][data-pantheon-lutris="on"] input:is([type="checkbox"], [type="radio"]) {
+  accent-color: var(--pl-steel-bg) !important;
+}

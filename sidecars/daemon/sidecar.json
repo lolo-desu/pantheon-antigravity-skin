@@ -1,0 +1,10 @@
+{
+  "command": "python3",
+  "args": [
+    "main.py"
+  ],
+  "restart_policy": "always",
+  "display_name": "Pantheon Lutris Skin Daemon",
+  "description": "Zero-ASAR live CSS/JS skin injector and hot-reload daemon for Pantheon 8 × Lutris Antigravity theme.",
+  "has_web_ui": false
+}

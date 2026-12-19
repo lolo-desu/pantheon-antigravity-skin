@@ -1,0 +1,12 @@
+{
+  "enabled": true,
+  "mode": "auto",
+  "accent": "steel",
+  "lutrisSearchBar": true,
+  "tactileHeaderButtons": true,
+  "recessedSidebarSelection": true,
+  "overridePrismChrome": true,
+  "useSystemFonts": true,
+  "zhCN": true,
+  "pollIntervalSec": 1.2
+}
